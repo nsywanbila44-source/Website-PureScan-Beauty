@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PureScan Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-deep: #D4537E;
+    --pink-mid: #ED93B1;
+    --pink-soft: #FBEAF0;
+    --pink-bright: #E8216B;
+    --pink-card: #F4C0D1;
+    --white: #fff;
+    --text-dark: #2C1A22;
+    --text-mid: #72243E;
+    --text-light: #9E7080;
+    --radius: 18px;
+    --radius-sm: 10px;
+    --radius-pill: 50px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(160deg, #fce4ee 0%, #fff0f5 50%, #fce4ee 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .phone-shell {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff5f8 0%, #fff 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+    animation: fadeSlide 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .page.active { display: flex; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .page-back {
+    animation: fadeSlideBack 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes fadeSlideBack {
+    from { opacity: 0; transform: translateX(-28px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ===== PAGE 1: SCANNER ===== */
+  #page-scanner .top-deco {
+    background: linear-gradient(135deg, #E8216B 0%, #D4537E 60%, #F4C0D1 100%);
+    padding: 52px 28px 52px;
+    border-radius: 0 0 36px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  #page-scanner .top-deco::before {
+    content: '';
+    position: absolute;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    top: -50px; right: -30px;
+  }
+  #page-scanner .top-deco::after {
+    content: '';
+    position: absolute;
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 50%;
+    bottom: -30px; left: 20px;
+  }
+
+  .brand-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #fff;
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .brand-sub {
+    text-align: center;
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 300;
+  }
+
+  .promo-card {
+    margin: 24px 20px 0;
+    background: linear-gradient(120deg, #E8216B, #D4537E);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(212,83,126,0.30);
+  }
+  .promo-card::after {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.10);
+    border-radius: 50%;
+    bottom: -40px; right: -30px;
+  }
+  .promo-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .promo-card p {
+    color: rgba(255,255,255,0.88);
+    font-size: 12.5px;
+    line-height: 1.6;
+    font-weight: 300;
+    max-width: 200px;
+  }
+
+  .scanner-section {
+    margin: 20px 20px 0;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(212,83,126,0.10);
+  }
+  .scanner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .scanner-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+  .dot-active {
+    width: 8px; height: 8px;
+    background: #22C55E;
+    border-radius: 50%;
+    animation: pulse-dot 1.4s infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .badge-scan {
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+  }
+
+  .scanner-viewport {
+    background: #111;
+    border-radius: var(--radius-sm);
+    aspect-ratio: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #qr-reader {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative;
+  }
+  #qr-reader video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+  }
+  /* Hide default html5-qrcode UI */
+  #qr-reader img, #qr-reader button, #qr-reader select, #qr-reader span { display: none !important; }
+  #qr-reader__scan_region { border: none !important; }
+
+  .scanner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .scanner-frame {
+    width: 60%;
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .scanner-frame::before, .scanner-frame::after,
+  .scanner-frame span::before, .scanner-frame span::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    border-color: var(--pink-bright);
+    border-style: solid;
+  }
+  .scanner-frame::before { top: 0; left: 0; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+  .scanner-frame::after  { top: 0; right: 0; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+  .scanner-frame span::before { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+  .scanner-frame span::after  { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+  .scan-line {
+    position: absolute;
+    left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink-bright), transparent);
+    top: 20%;
+    animation: scan-move 2s ease-in-out infinite;
+  }
+  @keyframes scan-move {
+    0%   { top: 20%; opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { top: 78%; opacity: 0; }
+  }
+
+  .idle-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1a0a10;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    gap: 10px;
+  }
+  .idle-placeholder .cam-icon {
+    font-size: 40px;
+    opacity: 0.4;
+  }
+
+  .hint-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn-main {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 20px auto 0;
+    background: linear-gradient(120deg, #E8216B, #D4537E);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 17px;
+    border: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(232,33,107,0.35);
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: 0.2px;
+  }
+  .btn-main:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(232,33,107,0.25); }
+
+  .btn-main.scanning {
+    background: linear-gradient(120deg, #22C55E, #16A34A);
+    box-shadow: 0 8px 24px rgba(34,197,94,0.30);
+  }
+
+  .btn-gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% - 40px);
+    margin: 12px auto 0;
+    background: #fff;
+    color: var(--pink-deep);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px;
+    border: 2px solid var(--pink-mid);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+  }
+  .btn-gallery:active { background: var(--pink-soft); transform: scale(0.97); }
+  .btn-gallery .gal-icon { font-size: 18px; }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--pink-deep);
+    font-size: 15px;
+    text-align: center;
+    padding: 22px 0 30px;
+  }
+
+  /* ===== PAGE 2: RESULT ===== */
+  #page-result .back-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 20px 12px;
+    background: #fff5f8;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .back-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .back-btn:active { background: var(--pink-card); }
+  .back-arrow { font-size: 18px; line-height: 1; }
+
+  .video-block {
+    margin: 0 20px 4px;
+    background: #111;
+    border-radius: var(--radius);
+    aspect-ratio: 16/9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .video-block .play-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .video-block .play-icon::after {
+    content: '';
+    border: solid transparent;
+    border-width: 8px 0 8px 16px;
+    border-left-color: rgba(255,255,255,0.6);
+    margin-left: 3px;
+  }
+  .video-block span {
+    color: rgba(255,255,255,0.55);
+    font-size: 12px;
+  }
+  .yt-badge {
+    position: absolute;
+    bottom: 8px; right: 10px;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .video-caption {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin: 8px 20px 16px;
+  }
+
+  .product-name-block {
+    text-align: center;
+    margin: 0 20px 20px;
+  }
+  .product-name-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--pink-bright);
+    font-size: 22px;
+    margin-bottom: 3px;
+  }
+  .product-brand {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    margin: 0 20px 20px;
+    align-items: start;
+  }
+
+  .ingredients-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: 0 4px 18px rgba(212,83,126,0.09);
+  }
+  .ingredients-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--text-dark);
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .ingredients-card p {
+    font-size: 11.5px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .info-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .info-pill {
+    background: linear-gradient(135deg, #E8216B, #D4537E);
+    border-radius: var(--radius);
+    width: 80px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(212,83,126,0.28);
+  }
+  .info-pill.alt {
+    background: linear-gradient(135deg, #D4537E, #F4C0D1);
+  }
+  .pill-icon {
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill-icon svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .pill-label {
+    color: rgba(255,255,255,0.85);
+    font-size: 10px;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  .pill-value {
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* ===== DEMO MODAL ===== */
+  .demo-note {
+    margin: 0 20px 24px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #92400E;
+    line-height: 1.5;
+  }
+  .demo-note strong { display: block; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="phone-shell">
+
+  <!-- ========== PAGE 1: SCANNER ========== -->
+  <div class="page active" id="page-scanner">
+    <div class="top-deco">
+      <div class="brand-title">PureScan Beauty</div>
+      <div class="brand-sub">Scan QR code produk skincare-mu!</div>
+    </div>
+
+    <div class="promo-card">
+      <h2>Kenali Produk<br>Skincare</h2>
+      <p>Arahkan kamera ke QR code untuk melihat kandungan, manfaat dan video tutorial pemakaian</p>
+    </div>
+
+    <div class="scanner-section">
+      <div class="scanner-header">
+        <div class="scanner-status">
+          <span class="dot-active"></span>
+          Kamera Aktif
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="badge-scan" onclick="scanFromGallery()" style="cursor:pointer;">🖼️ Galeri</div>
+          <div class="badge-scan">⊞ Scan QR</div>
+        </div>
+      </div>
+
+      <div class="scanner-viewport">
+        <div class="idle-placeholder" id="idle-placeholder">
+          <div class="cam-icon">📷</div>
+          <span>Kamera Siap</span>
+          <small style="font-size:11px;opacity:0.5">Tekan tombol untuk mulai scan</small>
+        </div>
+        <div id="qr-reader"></div>
+        <div class="scanner-overlay">
+          <div class="scanner-frame"><span></span></div>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+
+      <div class="hint-text">
+        <span>📍</span> Posisikan QR code di dalam kotak pemindai
+      </div>
+    </div>
+
+    <button class="btn-main" id="btn-scan" onclick="toggleScan()">Mulai Scan Sekarang</button>
+    <input type="file" id="gallery-input" accept="image/*" style="display:none" onchange="handleGalleryImage(event)">
+
+    <div class="footer-brand">Welcome to PureScan Beauty</div>
+  </div>
+
+  <!-- ========== PAGE 2: RESULT ========== -->
+  <div class="page" id="page-result">
+    <div class="back-bar">
+      <button class="back-btn" onclick="goBack()">
+        <span class="back-arrow">‹</span> Kembali
+      </button>
+    </div>
+
+    <div class="video-block">
+      <div class="play-icon"></div>
+      <span>Video tidak tersedia</span>
+      <span class="yt-badge">▶ YT</span>
+    </div>
+    <div class="video-caption">Video tutorial tata cara penggunaan skincare</div>
+
+    <div class="product-name-block">
+      <h2>Madagascar Centella</h2>
+      <div class="product-brand">S K I N 1 0 0 4</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="ingredients-card">
+        <h3>Ingredients</h3>
+        <p>Water, Butylene Glycol, Propanediol, 1,2-Hexanediol, Aloe Barbadensis Leaf Extract, Centella Asiatica Extract, Glycereth, Hydroxyacetophenone, Glycerin, Carbomer, Tromethamine, Panthenol, Ethylhexylglycerin, Disodium EDTA, Dipotassium, Glycyrrhizate, Ammonium, Polyacryloyl Dimethyl Taurate, Biosaccharide Gum-1, Hyaluronic Acid, Hydrolyzed Chamomilla Recutita (Matricaria), Flower Extract, Mineral Salts, Tripeptide-3, Acetyl Hexapeptide-8, Acetyl Octapeptide-3, Copper Tripeptide-1, Palmitoyl Pentapeptide-4, Palmitoyl Tetrapeptide-7, Tripeptide-1 Tripeptide-2</p>
+      </div>
+
+      <div class="info-pills">
+        <div class="info-pill">
+          <div class="pill-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="pill-label">Volume</div>
+          <div class="pill-value">50 ML</div>
+        </div>
+        <div class="info-pill alt">
+          <div class="pill-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21C12 21 4 13.5 4 8.5a8 8 0 0116 0C20 13.5 12 21 12 21z"/></svg>
+          </div>
+          <div class="pill-label">Tipe Kulit</div>
+          <div class="pill-value">Kulit Berminyak</div>
+        </div>
+        <div class="info-pill">
+          <div class="pill-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="pill-label">Harga</div>
+          <div class="pill-value">Rp 171.000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-note">
+      <strong>💡 Cara integrasi QR Code kamu:</strong>
+      Ganti fungsi <code>showResult()</code> agar memuat data dari server berdasarkan hasil scan. QR code yang kamu buat cukup berisi URL produk atau ID, lalu halaman ini menampilkan datanya.
+    </div>
+  </div>
+
+</div>
+
+<div id="qr-reader-hidden" style="display:none"></div>
+
+<script>
+  let html5QrcodeScanner = null;
+  let isScanning = false;
+
+  function scanFromGallery() {
+    document.getElementById('gallery-input').click();
+  }
+
+  function handleGalleryImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const html5QrCode = new Html5Qrcode("qr-reader-hidden");
+    html5QrCode.scanFile(file, true).then(decodedText => {
+      html5QrCode.clear();
+      onScanSuccess(decodedText);
+    }).catch(err => {
+      html5QrCode.clear();
+      alert('QR code tidak ditemukan di gambar ini. Coba gambar lain.');
+    });
+    event.target.value = '';
+  }
+
+  function toggleScan() {
+    if (!isScanning) {
+      startScan();
+    } else {
+      stopScan();
+    }
+  }
+
+  function startScan() {
+    const placeholder = document.getElementById('idle-placeholder');
+    placeholder.style.display = 'none';
+
+    html5QrcodeScanner = new Html5Qrcode("qr-reader");
+    html5QrcodeScanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 180, height: 180 } },
+      onScanSuccess,
+      onScanError
+    ).then(() => {
+      isScanning = true;
+      const btn = document.getElementById('btn-scan');
+      btn.textContent = 'Berhenti Scan';
+      btn.classList.add('scanning');
+    }).catch(err => {
+      placeholder.style.display = 'flex';
+      alert('Tidak bisa mengakses kamera. Pastikan izin kamera diberikan.\n\n' + err);
+    });
+  }
+
+  function stopScan() {
+    if (html5QrcodeScanner) {
+      html5QrcodeScanner.stop().then(() => {
+        isScanning = false;
+        document.getElementById('btn-scan').textContent = 'Mulai Scan Sekarang';
+        document.getElementById('btn-scan').classList.remove('scanning');
+        document.getElementById('idle-placeholder').style.display = 'flex';
+      });
+    }
+  }
+
+  function onScanSuccess(decodedText) {
+    stopScan();
+    // Di sini kamu bisa gunakan decodedText (URL/ID dari QR)
+    // untuk fetch data produk dari server.
+    // Untuk demo ini, langsung tampilkan halaman hasil:
+    showResult();
+  }
+
+  function onScanError(error) {
+    // Abaikan error scanning biasa
+  }
+
+  function showResult() {
+    stopScan();
+    const scanner = document.getElementById('page-scanner');
+    const result  = document.getElementById('page-result');
+    scanner.classList.remove('active');
+    result.classList.add('active');
+    result.classList.remove('page-back');
+    window.scrollTo(0,0);
+  }
+
+  function goBack() {
+    const scanner = document.getElementById('page-scanner');
+    const result  = document.getElementById('page-result');
+    result.classList.remove('active');
+    scanner.classList.add('active', 'page-back');
+    setTimeout(() => scanner.classList.remove('page-back'), 400);
+    window.scrollTo(0,0);
+  }
+
+  // DEMO: Klik viewport langsung ke halaman hasil (untuk preview tanpa kamera)
+  document.querySelector('.scanner-viewport').addEventListener('click', function() {
+    if (!isScanning) showResult();
+  });
+</script>
+</body>
+</html>
